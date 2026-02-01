@@ -1,0 +1,181 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bonolo ❤️</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap');
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #2b000f, #000);
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 20px;
+      animation: fadeIn 2s forwards;
+    }
+
+    .line {
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 1.5s;
+      margin-bottom: 12px;
+    }
+
+    .memory {
+      margin: 50px 0;
+      opacity: 0;
+      animation: fadeUp 2s forwards;
+    }
+
+    .memory:nth-of-type(1) { animation-delay: 3s; }
+    .memory:nth-of-type(2) { animation-delay: 5s; }
+    .memory:nth-of-type(3) { animation-delay: 7s; }
+
+    .memory img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(255, 77, 109, 0.35);
+    }
+
+    .caption {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #ffd6de;
+      font-style: italic;
+    }
+
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 50px 0 25px;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 9s;
+    }
+
+    button {
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+      color: white;
+      box-shadow: 0 0 30px rgba(255, 77, 109, 0.8);
+      transition: 0.4s;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 10.5s;
+    }
+
+    button:hover {
+      transform: scale(1.15);
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Bonolo,</h1>
+
+    <div class="line">Loving you feels like a blessing</div>
+    <div class="line">and Im grateful to have you in my life</div>
+    <div class="line"></div>
+
+    <div class="memory">
+      <img src="C:\Users\OLUHLE\OneDrive\Documents\valentines day website\IMG_1.jpeg" alt="Us">
+      <div class="caption">This is where my favourite memories live.</div>
+    </div>
+
+    <div class="memory">
+      <img src="C:\Users\OLUHLE\OneDrive\Documents\valentines day website\IMG_2.JPG" alt="Close">
+      <div class="caption">Even this close, I still want to be closer.</div>
+    </div>
+
+    <div class="memory">
+      <img src="C:\Users\OLUHLE\OneDrive\Documents\valentines day website\IMG_3.jpeg" alt="Forever">
+      <div class="caption">You feel like home, even on my loudest days.</div>
+    </div>
+
+    <div class="question">
+      Will you be my Valentine?
+    </div>
+
+    <button id="yes">Yes❤️</button>
+	<button id="no">No..</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const btn = document.getElementById("yes");
+    const hearts = document.getElementById("hearts");
+
+    btn.addEventListener("click", () => {
+      btn.innerText = "tiheeee!!!! 💖";
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 25 + 15 + "px";
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 180);
+    });
+  </script>
+
+</body>
+</html>
